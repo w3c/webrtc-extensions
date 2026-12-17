@@ -80,7 +80,14 @@ Post-quantum key exchange (`X25519MLKEM768`) requires DTLS 1.3 (RFC 9147) and is
 
 ### 1.2 Firefox (Gecko)
 
-*TBD (to be completed by Mozilla).*
+**DTLS 1.3 (Prerequisite)**: Enabled since Firefox 127 (briefly disabled in Firefox 137–139).
+
+If ML-KEM is disabled, Nightly prefers P-384 since Firefox 164 (the patch is riding the trains to Release); Release will prefer P-384 as well starting with Firefox 164. Otherwise, Firefox uses X25519 and P-256.
+
+**DTLS Post-Quantum Key Exchange (`X25519MLKEM768`)**:
+- **`supported_groups`**: `X25519MLKEM768` advertised since Firefox 145.
+- **Key share**: `X25519MLKEM768` key share sent by default in Firefox 146–157; not sent by default since Firefox 158 due to middlebox issues encountered after enabling it. Sending the key share by default is expected to return in Firefox 165.
+- **Prefs**: `media.webrtc.enable_pq_hybrid_kex` controls advertising `X25519MLKEM768` in `supported_groups` (default `true`); `media.webrtc.send_mlkem_keyshare` controls sending the `X25519MLKEM768` key share (default `false`).
 
 ---
 
