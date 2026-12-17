@@ -15,7 +15,6 @@ Post-quantum **confidentiality** (key exchange) for WebRTC DTLS is **launched an
 | :--- | :--- | :--- |
 | **DTLS 1.3 (Prerequisite)** | **Launched & Default-Enabled** | Enabled by default in Chrome 142 (Oct 28, 2025; Win/Mac/Linux) and Chrome 143 (Dec 2, 2025; ChromeOS/Android/WebView). |
 | **DTLS Key Exchange (`X25519MLKEM768`)** | **Launched & Default-Enabled** | Hybrid FIPS 203 ML-KEM-768 + X25519. Enabled by default in Chrome 149 (Jun 2, 2026) across Desktop, ChromeOS, Android, and WebView. |
-
 | **Enterprise Policy (`WebRtcPostQuantumKeyAgreement`)** | **Active (Desktop & ChromeOS)** | Introduced in Chrome 140 (Sep 2, 2025) as a temporary opt-in/opt-out; planned for removal in **Chrome 168**. Not currently supported on Android. |
 | **DTLS Peer Certificates (ML-DSA)** | **Not Implemented** | Classical ECDSA P-256 by default (RSA also supported). Plans exist for ECDSA P-384 via `RTCPeerConnection.generateCertificate()` as a non-PQC mitigation; post-quantum signatures (FIPS 204 ML-DSA) are not yet supported. |
 | **Certificate Fingerprints** | **SHA-256 Local; SHA-1/224/256/384/512 Remote** | `RTCCertificate.getFingerprints()` returns `sha-256`. Remote SDP `a=fingerprint` accepts `sha-1`, `sha-224`, `sha-256`, `sha-384`, and `sha-512`. |
