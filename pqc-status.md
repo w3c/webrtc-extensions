@@ -93,7 +93,9 @@ If ML-KEM is disabled, Nightly prefers P-384 since Firefox 164 (the patch is rid
 
 ### 1.3 Safari (WebKit)
 
-*TBD (to be completed by Apple / WebKit).*
+- `DTLS 1.3` is enabled by default in Safari 27.
+- `X25519` is the default key exchange for WebRTC DTLS in shipping Safari.
+- `X25519MLKEM768` is the default key exchange for WebRTC DTLS in WebKit ToT only as of this writing.
 
 ---
 
@@ -101,8 +103,8 @@ If ML-KEM is disabled, Nightly prefers P-384 since Firefox 164 (the patch is rid
 
 This section outlines shared areas for future work across browsers and WebRTC implementations.
 
-### 2.1 Higher-Security Post-Quantum Key Exchange (`X25519MLKEM1024`)
-- **`X25519MLKEM1024`** is a potential follow-up to `X25519MLKEM768` for deployments requiring a higher post-quantum key-exchange security level.
+### 2.1 Higher-Security Post-Quantum Key Exchange (`SecP384r1MLKEM1024`)
+- **`SecP384r1MLKEM1024`** is a potential follow-up to `X25519MLKEM768` for deployments requiring a higher post-quantum key-exchange security level.
 
 ### 2.2 DTLS Peer Certificates and Authentication (ML-DSA, P-384, and SDP HPKE)
 - **Why It Matters**: `X25519MLKEM768` provides post-quantum *confidentiality* (mitigating HNDL), not post-quantum *authentication*. Upgrading peer authentication is needed for full post-quantum security.
