@@ -86,7 +86,9 @@ Post-quantum key exchange (`X25519MLKEM768`) requires DTLS 1.3 (RFC 9147) and is
 
 ### 1.3 Safari (WebKit)
 
-*TBD (to be completed by Apple / WebKit).*
+- `DTLS 1.3` is enabled by default in Safari 27.
+- `X25519` is the default key exchange for WebRTC DTLS in shipping Safari.
+- `X25519MLKEM768` is the default key exchange for WebRTC DTLS in WebKit ToT only at the moment.
 
 ---
 
