@@ -1931,7 +1931,8 @@ dictionary RTCEncodingOptions {
               </li>
               <li>
                 <p>Let |metadata| be |options|'s
-                  {{RTCDiagnosticLoggingOptions/metadata}}.</p>
+                  {{RTCDiagnosticLoggingOptions/metadata}} if present, or an empty
+                  [=ordered map=] otherwise.</p>
               </li>
               <li>
                 <p>If |metadata|'s [=map/size=] is greater than 5, or
@@ -2043,7 +2044,7 @@ dictionary RTCEncodingOptions {
           <dt>
             <dfn data-idl>metadata</dfn> of type 
             <span class="idlMemberType">[=record=]&lt;{{DOMString}}, {{DOMString}}&gt;</span>,
-            defaulting to <code>[]</code>.
+            defaulting to an empty [=ordered map=].
           </dt>
           <dd>
             <p>
